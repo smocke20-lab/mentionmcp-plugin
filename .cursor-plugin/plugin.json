@@ -1,0 +1,17 @@
+{
+  "name": "mentionmcp",
+  "displayName": "MentionMCP",
+  "version": "1.3.0",
+  "description": "Headless AI-native Lead, Mention & Review Radar via Remote MCP. Monitor Reddit, Hacker News, GitHub, Bluesky, Dev.to, YouTube, Product Hunt, Trustpilot, App Store, Google Play & X for brand mentions, reviews, AI visibility (GEO), and competitor switching leads.",
+  "author": {
+    "name": "MentionMCP",
+    "email": "hello@mentionmcp.com",
+    "url": "https://mentionmcp.com"
+  },
+  "homepage": "https://mentionmcp.com",
+  "repository": "https://github.com/smocke20-lab/mentionmcp-plugin",
+  "license": "MIT",
+  "logo": "https://mentionmcp.com/logo.png",
+  "keywords": ["mcp", "mentions", "social-listening", "reviews", "geo", "leads", "competitors", "radar"],
+  "mcpServers": "./.mcp.json"
+}
