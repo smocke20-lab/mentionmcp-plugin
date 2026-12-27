@@ -1,6 +1,6 @@
 # MentionMCP
 
-Headless AI-native lead, mention, review and competitor radar, delivered as a Remote MCP server. Version 2.0.4.
+Headless AI-native lead, mention, review and competitor radar, delivered as a Remote MCP server. Version 2.0.9.
 
 MentionMCP watches 18 public sources for brand mentions, reviews, AI visibility (GEO), competitor page changes and switching leads, and lets an AI agent read the feed, compare competitors, map competitor complaints and track lead status.
 
@@ -30,7 +30,7 @@ Hacker News, GitHub, Bluesky, YouTube, Dev.to, Lobste.rs, Apple App Store review
 | `check_geo_visibility` | Check how AI answers mention a brand and competitors for buyer-intent prompts. |
 | `get_geo_history` | History of GEO checks with latest score, delta and trend. |
 | `update_mention_status` | Lead mini-CRM: set status (`new`, `saved`, `contacted`, `replied`, `won`, `ignored`, `dismissed`), note and tags. |
-| `draft_reply` | Draft a platform-native reply for review, with a Morse Feed handoff. |
+| `draft_reply` | Draft a platform-native reply for a human to review before posting. |
 | `configure_alerts` | Email and HTTPS webhook alerts (Slack, Discord or custom) for hot leads and negative reviews. |
 | `extract_pain_map` | Rank pains from real 1–2 star reviews, with verbatim quotes, feature ideas and ad headlines. Renders the Pain Map UI. |
 | `watch_competitor_page` | Competitor Change Radar: watch a public `/pricing`, `/changelog` or landing page. |
@@ -44,9 +44,26 @@ Every tool has a `title` and annotations (`title`, `readOnlyHint`, `destructiveH
 
 The X source is available on the Pro plan, with a cap of 1,500 X posts per account per month. Autonomous bots can get an API key without email by signing in with a wallet (SIWE).
 
+## What's new in v2.0.7–v2.0.9
+
+- `search_live_mentions` adds `detail: "compact"` (about 60% smaller responses, with `max_snippet_chars`), an overall `max_results` cap (with an API key, quota is charged only for mentions actually returned), `relevance_score` / `relevance` (`likely`, `unclear`, `offtopic`) brand reranking, soft boosts `domain` and `context_terms`, whole-word / phrase `exclude_keywords`, and `preset` (including `preset: "fast_pulse"`: Hacker News, Bluesky, Lobste.rs).
+- v2.0.8: cache headers and faster repeated searches, smaller icons, security headers.
+- v2.0.9: the server advertises the Skills extension `io.modelcontextprotocol/skills` and answers `skills/list` and `skills/get`. Each skill's `SKILL.md` is readable at `skill://mentionmcp/<skill>/SKILL.md`. The Lead Card shows the `relevance` badge and hides status buttons on live-only results that have no `mention_id`.
+
+## Workflow skills (this repository)
+
+The `skills/` directory ships ready workflows for plugin hosts (Cursor, Claude, ChatGPT, Gemini CLI):
+
+| Skill | What it does |
+| --- | --- |
+| [`daily-lead-radar`](skills/daily-lead-radar/SKILL.md) | Daily compact search for switching-intent posts, keeps `relevance: likely` leads, drafts replies for the top 3 for review. |
+| [`competitor-weakness-audit`](skills/competitor-weakness-audit/SKILL.md) | Top 3 competitor weaknesses from pain maps, switching leads and pricing diffs, plus 3 positioning ideas. |
+| [`pre-launch-sentiment-check`](skills/pre-launch-sentiment-check/SKILL.md) | Pre-launch check of name sentiment, category pains and AI-answer visibility. |
+| [`buyer-pain-content-loop`](skills/buyer-pain-content-loop/SKILL.md) | Find buyer pains, draft from their phrases, publish only after explicit human approval, then measure. |
+
 ## MCP Skills (Skills over MCP)
 
-Four ready workflows are exposed as MCP prompts (`prompts/list`, `prompts/get`) and as Markdown:
+The server declares the `io.modelcontextprotocol/skills` extension (`skills/list`, `skills/get`). Eight workflows are also exposed as MCP prompts (`prompts/list`, `prompts/get`) and as Markdown. The original four:
 
 | Skill | What it does | Markdown |
 | --- | --- | --- |
@@ -54,6 +71,8 @@ Four ready workflows are exposed as MCP prompts (`prompts/list`, `prompts/get`) 
 | `competitor-pain-map` | Pull 1–2 star reviews across app stores, B2B sites and marketplaces; rank pains, feature ideas and ad headlines. | https://mentionmcp.com/skills/competitor-pain-map.md |
 | `weekly-geo-audit` | Run `check_geo_visibility`, compare with `get_geo_history`, report trend and cited sources. | https://mentionmcp.com/skills/weekly-geo-audit.md |
 | `competitor-pricing-watch` | Check watched competitor pricing and changelog pages and summarize diffs. | https://mentionmcp.com/skills/competitor-pricing-watch.md |
+
+The v2.0.9 recipes `daily-lead-radar`, `competitor-weakness-audit`, `pre-launch-sentiment-check` and `efficient-brand-search` are served the same way (`https://mentionmcp.com/skills/<skill>.md`).
 
 Skill index: https://mentionmcp.com/.well-known/agent-skills/index.json
 
@@ -63,7 +82,7 @@ MCP resources: `skill://mentionmcp/playbook`, `ui://mentionmcp/lead-card.html`, 
 
 Interactive cards rendered inside supporting MCP clients:
 
-- Lead Card (`ui://mentionmcp/lead-card.html`): intent score badges, source links, draft reply copy, and Save / Replied / Won / Ignore buttons that call `update_mention_status`. Preview: https://mentionmcp.com/ui/lead-card
+- Lead Card (`ui://mentionmcp/lead-card.html`): intent score badges, a `relevance` badge (`likely` / `unclear` / `offtopic`), source links, draft reply copy, and Save / Replied / Won / Ignore buttons that call `update_mention_status` (hidden for live-only results without a `mention_id`). Preview: https://mentionmcp.com/ui/lead-card
 - Pain Map Card (`ui://mentionmcp/pain-map-card.html`): ranked pains with frequency bars, expandable verbatim quotes, feature ideas and copyable ad headlines. Preview: https://mentionmcp.com/ui/pain-map-card
 
 ## A2A
@@ -118,6 +137,14 @@ For Claude Code:
 claude mcp add --transport http mentionmcp https://mentionmcp.com/api/mcp
 ```
 
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/smocke20-lab/mentionmcp-plugin
+```
+
+The extension manifest is [`gemini-extension.json`](gemini-extension.json) and points at the remote server `https://mentionmcp.com/api/mcp`.
+
 ### Grok Bot
 
 Add a custom remote MCP connector with the URL `https://mentionmcp.com/api/mcp`.
@@ -133,7 +160,7 @@ Add a custom remote MCP connector with the URL `https://mentionmcp.com/api/mcp`.
 ## Links & Verification
 
 - Live demo (no signup): https://mentionmcp.com/demo
-- Official MCP Registry: `com.mentionmcp/mentionmcp` (v2.0.0) — https://registry.modelcontextprotocol.io/v0.1/servers?search=mentionmcp
+- Official MCP Registry: `com.mentionmcp/mentionmcp` — https://registry.modelcontextprotocol.io/v0.1/servers?search=mentionmcp
 - Glama (verified): https://glama.ai/mcp/connectors/com.mentionmcp/mentionmcp
 - Cursor Directory: https://cursor.directory/plugins/mentionmcp
 
