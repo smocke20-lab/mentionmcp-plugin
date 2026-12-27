@@ -1,8 +1,8 @@
 {
   "name": "mentionmcp",
   "displayName": "MentionMCP",
-  "version": "2.0.0",
-  "description": "AI-native Lead, Mention, Review & Competitor Radar via Remote MCP: 17 sources, 21 tools, GEO visibility, Competitor Change Radar, 4 MCP skills, A2A agent card, x402 pay-per-call and MCP Apps.",
+  "version": "2.0.4",
+  "description": "AI-native Lead, Mention, Review & Competitor Radar via Remote MCP: 18 sources, 21 tools, GEO visibility, Competitor Change Radar, 4 MCP skills, A2A agent card, x402 pay-per-call and MCP Apps.",
   "author": {
     "name": "MentionMCP",
     "email": "hello@mentionmcp.com",

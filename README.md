@@ -1,8 +1,8 @@
 # MentionMCP
 
-Headless AI-native lead, mention, review and competitor radar, delivered as a Remote MCP server. Version 2.0.0.
+Headless AI-native lead, mention, review and competitor radar, delivered as a Remote MCP server. Version 2.0.4.
 
-MentionMCP watches 17 public sources for brand mentions, reviews, AI visibility (GEO), competitor page changes and switching leads, and lets an AI agent read the feed, compare competitors, map competitor complaints and track lead status.
+MentionMCP watches 18 public sources for brand mentions, reviews, AI visibility (GEO), competitor page changes and switching leads, and lets an AI agent read the feed, compare competitors, map competitor complaints and track lead status.
 
 - Website: https://mentionmcp.com
 - Remote MCP URL: `https://mentionmcp.com/api/mcp`
@@ -10,9 +10,9 @@ MentionMCP watches 17 public sources for brand mentions, reviews, AI visibility 
 - A2A agent card: https://mentionmcp.com/.well-known/agent.json
 - x402 catalog: https://mentionmcp.com/api/x402
 
-## Sources (17)
+## Sources (18)
 
-Hacker News, GitHub, Bluesky, YouTube, Dev.to, Lobste.rs, Apple App Store reviews, Google Play reviews, G2, Capterra, Trustpilot, Shopify App Store, Chrome Web Store, WordPress.org Plugins, VS Code Marketplace, X (Pro plan) and any RSS feed.
+Hacker News, GitHub, Bluesky, YouTube, Dev.to, Lobste.rs, Apple App Store reviews, Google Play reviews, G2, Capterra, Trustpilot, Shopify App Store, Chrome Web Store, WordPress.org Plugins, VS Code Marketplace, Reddit threads found through a search index, X (Pro plan) and any RSS feed.
 
 ## Tools (21)
 
