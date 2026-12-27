@@ -130,6 +130,13 @@ Add a custom remote MCP connector with the URL `https://mentionmcp.com/api/mcp`.
 - Terms of Service: https://mentionmcp.com/terms
 - Contact: hello@mentionmcp.com
 
+## Links & Verification
+
+- Live demo (no signup): https://mentionmcp.com/demo
+- Official MCP Registry: `com.mentionmcp/mentionmcp` (v2.0.0) — https://registry.modelcontextprotocol.io/v0.1/servers?search=mentionmcp
+- Glama (verified): https://glama.ai/mcp/connectors/com.mentionmcp/mentionmcp
+- Cursor Directory: https://cursor.directory/plugins/mentionmcp
+
 ## License
 
 [MIT](LICENSE) © 2026 MentionMCP
