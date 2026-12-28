@@ -1,8 +1,17 @@
 # MentionMCP
 
-Headless AI-native lead, mention, review and competitor radar, delivered as a Remote MCP server. Version 2.0.9.
+[![MentionMCP MCP connector](https://glama.ai/mcp/connectors/com.mentionmcp/mentionmcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.mentionmcp/mentionmcp)
+[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-com.mentionmcp%2Fmentionmcp-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=mentionmcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-MentionMCP watches 18 public sources for brand mentions, reviews, AI visibility (GEO), competitor page changes and switching leads, and lets an AI agent read the feed, compare competitors, map competitor complaints and track lead status.
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=mentionmcp&config=eyJ1cmwiOiJodHRwczovL21lbnRpb25tY3AuY29tL2FwaS9tY3AifQ==)
+[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_to_VS_Code-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=mentionmcp&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmentionmcp.com%2Fapi%2Fmcp%22%7D)
+
+**Live demo (no signup):** https://mentionmcp.com/demo
+
+Headless AI-native lead, mention, review and competitor radar, delivered as a Remote MCP server. Version 2.0.17.
+
+MentionMCP watches 19 public sources for brand mentions, reviews, AI visibility (GEO), competitor page changes and switching leads, and lets an AI agent read the feed, compare competitors, map competitor complaints and track lead status.
 
 - Website: https://mentionmcp.com
 - Remote MCP URL: `https://mentionmcp.com/api/mcp`
@@ -10,9 +19,9 @@ MentionMCP watches 18 public sources for brand mentions, reviews, AI visibility 
 - A2A agent card: https://mentionmcp.com/.well-known/agent.json
 - x402 catalog: https://mentionmcp.com/api/x402
 
-## Sources (18)
+## Sources (19)
 
-Hacker News, GitHub, Bluesky, YouTube, Dev.to, Lobste.rs, Apple App Store reviews, Google Play reviews, G2, Capterra, Trustpilot, Shopify App Store, Chrome Web Store, WordPress.org Plugins, VS Code Marketplace, Reddit threads found through a search index, X (Pro plan) and any RSS feed.
+Hacker News, GitHub, Bluesky, YouTube, Dev.to, Lobste.rs, Apple App Store reviews, Google Play reviews, G2, Capterra, Trustpilot, Shopify App Store, Chrome Web Store, WordPress.org Plugins, VS Code Marketplace, Reddit threads found through a search index, Discourse community forums, X (Pro plan) and any RSS feed.
 
 ## Tools (21)
 
@@ -43,6 +52,12 @@ Hacker News, GitHub, Bluesky, YouTube, Dev.to, Lobste.rs, Apple App Store review
 Every tool has a `title` and annotations (`title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
 
 The X source is available on the Pro plan, with a cap of 1,500 X posts per account per month. Autonomous bots can get an API key without email by signing in with a wallet (SIWE).
+
+## What's new since v2.0.9
+
+- Version 2.0.17. Public listings describe 19 live sources, including Discourse community forums.
+- `search_live_mentions` has a keyless trial: 3 searches per day without an API key. A free API key is available at https://mentionmcp.com/auth.
+- The live demo at https://mentionmcp.com/demo needs no signup. It has dynamic Open Graph cards and share buttons for results.
 
 ## What's new in v2.0.7–v2.0.9
 
@@ -109,6 +124,10 @@ Without payment the endpoint returns HTTP 402 with payment requirements. Pay wit
 
 ### Cursor
 
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=mentionmcp&config=eyJ1cmwiOiJodHRwczovL21lbnRpb25tY3AuY29tL2FwaS9tY3AifQ==)
+
+Direct link: `cursor://anysphere.cursor-deeplink/mcp/install?name=mentionmcp&config=eyJ1cmwiOiJodHRwczovL21lbnRpb25tY3AuY29tL2FwaS9tY3AifQ==`
+
 Add the server to `~/.cursor/mcp.json` (or the project's `.cursor/mcp.json`):
 
 ```json
@@ -135,6 +154,37 @@ For Claude Code:
 
 ```bash
 claude mcp add --transport http mentionmcp https://mentionmcp.com/api/mcp
+```
+
+### VS Code
+
+[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_to_VS_Code-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=mentionmcp&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmentionmcp.com%2Fapi%2Fmcp%22%7D)
+
+Add the server to `.vscode/mcp.json` (or the user `mcp.json`):
+
+```json
+{
+  "servers": {
+    "mentionmcp": {
+      "type": "http",
+      "url": "https://mentionmcp.com/api/mcp"
+    }
+  }
+}
+```
+
+### Windsurf
+
+Add the server to `~/.codeium/windsurf/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "mentionmcp": {
+      "serverUrl": "https://mentionmcp.com/api/mcp"
+    }
+  }
+}
 ```
 
 ### Gemini CLI

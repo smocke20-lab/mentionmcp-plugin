@@ -1,7 +1,7 @@
 {
   "name": "mentionmcp",
-  "version": "2.0.9",
-  "description": "MentionMCP remote MCP server: social listening and lead radar across 18 public sources, with workflow skills.",
+  "version": "2.0.17",
+  "description": "MentionMCP remote MCP server: social listening and lead radar across 19 public sources, with workflow skills.",
   "mcpServers": {
     "mentionmcp": {
       "url": "https://mentionmcp.com/api/mcp",

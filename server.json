@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.mentionmcp/mentionmcp",
+  "title": "MentionMCP",
+  "description": "AI agent radar: social listening and lead radar across 19 public sources, GEO visibility, competitor change radar, B2B and marketplace reviews.",
+  "version": "2.0.17",
+  "websiteUrl": "https://mentionmcp.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mentionmcp.com/api/mcp"
+    }
+  ],
+  "protocolVersions": [
+    "2026-07-28",
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "authentication": {
+    "required": false,
+    "note": "initialize, server/discover, tools/list, resources/list, prompts/list and list_presets are public. search_live_mentions has a zero-auth trial (3 calls/day per IP). Other tools need an API key or OAuth token; missing, invalid or expired credentials get HTTP 401 with WWW-Authenticate.",
+    "methods": [
+      {
+        "type": "oauth2",
+        "authorization": "https://mentionmcp.com/.well-known/oauth-authorization-server",
+        "protectedResourceMetadata": "https://mentionmcp.com/.well-known/oauth-protected-resource"
+      },
+      {
+        "type": "apiKey",
+        "header": "Authorization",
+        "scheme": "Bearer",
+        "prefix": "mmcp_",
+        "obtain": "https://mentionmcp.com/auth"
+      },
+      {
+        "type": "x402",
+        "note": "Pay-per-search without an account via POST https://mentionmcp.com/api/x402/search"
+      }
+    ]
+  },
+  "install": {
+    "claudeCode": "claude mcp add --transport http mentionmcp https://mentionmcp.com/api/mcp",
+    "cursor": "cursor://anysphere.cursor-deeplink/mcp/install?name=mentionmcp&config=eyJ1cmwiOiJodHRwczovL21lbnRpb25tY3AuY29tL2FwaS9tY3AifQ==",
+    "vscode": "vscode:mcp/install?%7B%22name%22%3A%22mentionmcp%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmentionmcp.com%2Fapi%2Fmcp%22%7D"
+  }
+}
