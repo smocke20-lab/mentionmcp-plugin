@@ -53,6 +53,47 @@ Every tool has a `title` and annotations (`title`, `readOnlyHint`, `destructiveH
 
 The X source is available on the Pro plan, with a cap of 1,500 X posts per account per month. Autonomous bots can get an API key without email by signing in with a wallet (SIWE).
 
+## Data Modification, Deletion & Safety
+
+This section describes, in plain English, every MentionMCP tool that creates, changes or deletes data, and every tool that can send something.
+
+**What MentionMCP never does on its own**
+
+- MentionMCP never posts replies, comments or posts, and never publishes anything to social media, forums, review sites or any other external service. There is no tool that posts or publishes.
+- `draft_reply` is **draft-only**: it returns a suggested reply for a human to read, edit and post manually if they choose. It never sends or posts the draft anywhere.
+- MentionMCP never deletes, edits or hides content on external websites or accounts. The delete tools below only remove records inside the user's own MentionMCP workspace.
+- No MCP tool charges a card, moves money or changes account access, API keys or permissions. The optional x402 pay-per-call HTTP endpoints are separate from the MCP tools: a payment happens only when the caller deliberately signs and sends an x402 payment.
+
+**Tools that delete data (only inside the user's own MentionMCP workspace)**
+
+| Tool | What it deletes |
+| --- | --- |
+| `delete_radar` | Permanently deletes one saved radar from the user's MentionMCP workspace, together with any alert rule attached to that radar. It does not touch anything outside MentionMCP. |
+| `delete_page_watch` | Stops watching a competitor page and permanently deletes that page watch and its stored diffs from the user's MentionMCP workspace. The competitor's website is not affected. |
+
+**Tools that send notifications (only to the account owner)**
+
+| Tool | What it sends |
+| --- | --- |
+| `configure_alerts` | Saves the user's alert settings (email on/off, an HTTPS webhook URL such as Slack or Discord, thresholds, cooldown). If `send_test: true` is passed, it sends one test alert to the email address on the user's own MentionMCP account and/or to the webhook URL the user configured. Later, when a radar finds new hot leads or negative reviews, or a watched competitor page changes, MentionMCP sends those alerts to the same places: the account owner's own email and/or the webhook the owner set up. Alerts are never sent to authors of mentions or to any third party. Email and webhook delivery is available on paid plans only; on the Free plan this tool can only show the current settings. |
+
+**Tools that create or change data inside the user's MentionMCP workspace**
+
+| Tool | What it creates or changes |
+| --- | --- |
+| `create_radar` | Creates a new saved radar (keywords, sources) in the user's workspace, within the plan limit. |
+| `poll_radar_now` | Checks a saved radar immediately and stores the newly found mentions in the user's workspace. If alerts are enabled, new matching mentions can trigger an alert to the account owner. |
+| `update_mention_status` | Changes the lead status (`new`, `saved`, `contacted`, `replied`, `won`, `ignored`, `dismissed`), note and tags of a stored mention in the user's workspace. The status is only a label in MentionMCP; it does not contact anyone or post anything. The Lead Card buttons (Save / Replied / Won / Ignore) call this tool. |
+| `watch_competitor_page` | Saves a new competitor page watch and its baseline snapshot in the user's workspace. |
+| `check_page_changes_now` | Re-fetches a watched competitor page and stores the detected diff in the user's workspace. If alerts are enabled, a detected change can trigger an alert to the account owner. |
+| `check_geo_visibility` | Runs an AI-visibility check and saves the result in the user's GEO history and usage counters. |
+| `extract_pain_map` | Builds a pain map from public reviews and counts the call against the user's daily and monthly quota. |
+| `draft_reply` | Returns a draft reply for human review and counts it against the user's monthly draft quota. Nothing is posted. |
+
+All other tools (`list_presets`, `list_radars`, `get_mentions`, `search_live_mentions`, `compare_competitors`, `get_usage_and_plan`, `get_geo_history`, `list_page_watches`, `get_page_diffs`, `export_leads`) only read data.
+
+The workflow skills in this repository follow the same rule: replies and posts are drafted for human review, and nothing is published, scheduled or sent without the user's explicit approval.
+
 ## What's new since v2.0.9
 
 - Version 2.0.17. Public listings describe 19 live sources, including Discourse community forums.

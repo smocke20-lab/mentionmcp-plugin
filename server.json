@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.mentionmcp/mentionmcp",
   "title": "MentionMCP",
-  "description": "AI agent radar: social listening and lead radar across 19 public sources, GEO visibility, competitor change radar, B2B and marketplace reviews.",
+  "description": "AI agent radar: social listening and lead radar across 19 public sources, GEO visibility, competitor change radar, B2B and marketplace reviews. Safety: MentionMCP never posts or publishes replies and never deletes external content; draft_reply is draft-only for human review; delete_radar and delete_page_watch remove only saved radars and page watches in the user's own MentionMCP workspace; configure_alerts can send alert emails or webhooks only to the account owner.",
   "version": "2.0.17",
   "websiteUrl": "https://mentionmcp.com",
   "remotes": [
