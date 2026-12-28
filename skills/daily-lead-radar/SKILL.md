@@ -1,6 +1,6 @@
 ---
 name: daily-lead-radar
-description: Daily routine that finds fresh buyer and switching-intent posts with a compact, low-token search, keeps only likely relevant leads, and drafts replies for the top 3 for human review.
+description: Use when the user wants a daily list of people asking for an alternative, switching tools, or complaining about a competitor: daily lead radar across public posts with a compact, low-token search, keeping only likely relevant leads and drafting replies for the top 3 for human review.
 ---
 
 # Daily lead radar

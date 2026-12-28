@@ -1,6 +1,6 @@
 ---
 name: pre-launch-sentiment-check
-description: Before a launch, check what people say about the product name and category, which pains competitors' customers report, and whether AI answers mention the brand.
+description: Use when the user is preparing a launch and asks what people say about the product name or category: check name and category sentiment, pains reported by competitors' customers, and whether AI answers mention the brand.
 ---
 
 # Pre-launch sentiment check

@@ -1,6 +1,6 @@
 ---
 name: buyer-pain-content-loop
-description: Find repeated buyer pains, draft a reply or post from the buyers' own phrases, publish only after human approval, then measure the response.
+description: Use when the user wants content or replies based on repeated buyer pains: find repeated buyer pains, draft a reply or post from the buyers' own phrases, publish only after human approval, then measure the response.
 ---
 
 # Buyer-pain content loop

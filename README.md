@@ -23,7 +23,9 @@ MentionMCP watches 19 public sources for brand mentions, reviews, AI visibility 
 
 Hacker News, GitHub, Bluesky, YouTube, Dev.to, Lobste.rs, Apple App Store reviews, Google Play reviews, G2, Capterra, Trustpilot, Shopify App Store, Chrome Web Store, WordPress.org Plugins, VS Code Marketplace, Reddit threads found through a search index, Discourse community forums, X (Pro plan) and any RSS feed.
 
-## Tools (21)
+## Tools (12 core tools by default, 21 in full mode)
+
+By default `tools/list` returns 12 core tools, where `manage_radars` groups the radar tools and `manage_page_watches` groups the page-watch tools, and `check_geo_visibility` includes GEO history. The table lists all 21 tools available in full mode (`?toolset=full` or `toolset: "full"`).
 
 | Tool | What it does |
 | --- | --- |

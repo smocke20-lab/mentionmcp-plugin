@@ -1,0 +1,13 @@
+{
+  "name": "mentionmcp",
+  "owner": {
+    "name": "MentionMCP"
+  },
+  "plugins": [
+    {
+      "name": "mentionmcp",
+      "source": "./"
+    }
+  ],
+  "description": "MentionMCP plugin: remote MCP server for brand mentions, competitor complaints, reviews and high-intent leads, plus workflow skills."
+}

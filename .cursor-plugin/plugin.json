@@ -2,7 +2,7 @@
   "name": "mentionmcp",
   "displayName": "MentionMCP",
   "version": "2.0.17",
-  "description": "AI-native Lead, Mention, Review & Competitor Radar via Remote MCP: 19 sources, 21 tools, GEO visibility, Competitor Change Radar, 8 MCP skills (Skills over MCP), workflow skills, A2A agent card, x402 pay-per-call and MCP Apps. Safety: MentionMCP never posts or publishes replies and never deletes external content; draft_reply is draft-only for human review; delete_radar and delete_page_watch remove only saved radars and page watches in the user's own MentionMCP workspace; configure_alerts can send alert emails or webhooks only to the account owner.",
+  "description": "AI-native Lead, Mention, Review & Competitor Radar via Remote MCP: 19 sources, 12 core tools by default (21 in full mode), GEO visibility, Competitor Change Radar, 8 MCP skills (Skills over MCP), workflow skills, A2A agent card, x402 pay-per-call and MCP Apps. Safety: MentionMCP never posts or publishes replies and never deletes external content; draft_reply is draft-only for human review; delete_radar and delete_page_watch remove only saved radars and page watches in the user's own MentionMCP workspace; configure_alerts can send alert emails or webhooks only to the account owner.",
   "author": {
     "name": "MentionMCP",
     "email": "hello@mentionmcp.com",

@@ -1,6 +1,6 @@
 ---
 name: competitor-weakness-audit
-description: Audit one competitor and return its top 3 weaknesses, supporting quotes, recent pricing changes and 3 positioning ideas.
+description: Use when the user asks where a competitor is weak or how to position against it: audit one competitor, top 3 weaknesses, quotes, pricing changes, positioning ideas.
 ---
 
 # Competitor weakness audit

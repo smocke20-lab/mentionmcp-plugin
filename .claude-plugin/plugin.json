@@ -1,0 +1,25 @@
+{
+  "name": "mentionmcp",
+  "displayName": "MentionMCP",
+  "version": "2.0.17",
+  "description": "Find brand mentions, track competitor complaints, monitor Reddit/HN/app store reviews and discover high-intent leads. Remote MCP server (12 core tools by default, 21 in full mode) plus workflow skills. Never posts publicly.",
+  "author": {
+    "name": "MentionMCP",
+    "email": "hello@mentionmcp.com",
+    "url": "https://mentionmcp.com"
+  },
+  "homepage": "https://mentionmcp.com",
+  "repository": "https://github.com/smocke20-lab/mentionmcp-plugin",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "mentions",
+    "social-listening",
+    "reviews",
+    "geo",
+    "leads",
+    "competitors"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
+}

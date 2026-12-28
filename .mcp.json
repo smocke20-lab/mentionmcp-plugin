@@ -1,6 +1,7 @@
 {
   "mcpServers": {
     "mentionmcp": {
+      "type": "http",
       "url": "https://mentionmcp.com/api/mcp"
     }
   }
